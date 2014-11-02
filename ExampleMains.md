@@ -8,9 +8,6 @@ to update the weights:
     // Here is an example of TRAINING mode -------------:
 
     myNet.eta = 0.1;
-    myNet.dynamicEtaAdjust = false;
-    myNet.alpha = 0.001;
-    myNet.lambda = 0.0;
     myNet.reportEveryNth = 25;
     myNet.repeatInputSamples = true;
 
