@@ -3,6 +3,6 @@ Welcome to the neural2d wiki!
 Topics:
 
 [[Demo images of digits|DemoDigits]]  
-[[Example code for TRAINING, VALIDATE, and TRAINED modes of operation][ExampleMains]  
+[[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]  
 [[Windows port|WindowsPort]]  
 
