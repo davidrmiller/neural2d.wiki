@@ -4,5 +4,6 @@ Topics:
 
 [[Demo images of digits|DemoDigits]]  
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
+[[Parameters|ParameterList]]  
 [[Windows port|WindowsPort]]  
 
