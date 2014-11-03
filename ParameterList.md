@@ -203,3 +203,18 @@ input samples is exhausted, e.g.:
 
 Changes to this parameter will take effect at the next input sample.
 
+
+Transfer function (TRAINING, VALIDATE, TRAINED modes)
+------------------
+
+This parameter selects which transfer function the neurons in a layer will use. The
+choices are tanh, logistic, linear, ramp, or gaussian. See [[TransferFunctions]]
+for more information about each one. If not specified, the default is tanh.
+
+**Topology config file --** The transfer function can be specified per-layer
+with the tf parameter, e.g.:
+
+     output size 10 from layer6 tf linear
+
+All the neurons in the layer will use the same transfer function.
+The tf parameter has no effect on the input layer.
