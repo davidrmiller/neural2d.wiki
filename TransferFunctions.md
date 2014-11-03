@@ -7,36 +7,31 @@ for more information).
 tanh
 ----
 
-| | |
-| ---- | ---- |
-| ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-tanh.png) | ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-tanh-derivative.png) |
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-tanh.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-tanh-derivative.png)
 
 logistic
 --------
 
-| | |
-| ---- | ---- |
-| ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-logistic.png) | ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-logistic-derivative.png) |
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-logistic.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-logistic-derivative.png)
 
 linear
 ------
 
-| | |
-| ---- | ---- |
-| ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-linear.png) | ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-linear-derivative.png) |
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-linear.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-linear-derivative.png)
 
 
 ramp
 ----
 
-| | |
-| ---- | ---- |
-| ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ramp.png) | ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ramp-derivative.png) |
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ramp.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ramp-derivative.png)
 
 gaussian
 --------
 
-| | |
-| ---- | ---- |
-| ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian.png) | ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian-derivative.png) |
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian-derivative.png)
 
