@@ -2,6 +2,7 @@ Welcome to the neural2d wiki!
 
 Topics:
 
+[[Bias inputs|BiasInputs]]  
 [[Demo images of digits|DemoDigits]]  
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
 [[Parameters|ParameterList]]  
