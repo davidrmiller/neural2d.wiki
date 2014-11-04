@@ -1,10 +1,13 @@
 Here are examples of code that can be put into neural2d.cpp in main() to drive
 the neural net operation.
 
+The three "modes" should really be called "use cases," as noted below.
+
 **TRAINING** mode is when the input samples are labelled
 with target output values, and we run the backprop algorithm after each sample
 to update the weights:
 
+```C++
     // Here is an example of TRAINING mode -------------:
 
     myNet.eta = 0.1;
@@ -30,13 +33,14 @@ to update the weights:
             }
         }
     }
-
+```
 
 **VALIDATE** mode is when we have already trained a net;
 the input samples are labelled
 with target output values; and we only report the accuracy of the
 outputs; we don't use backprop to update the weights.
 
+```C++
     // Here is an example of VALIDATE mode -------------:
 
     myNet.reportEveryNth = 1;
@@ -49,6 +53,7 @@ outputs; we don't use backprop to update the weights.
         myNet.feedForward(sample);
         myNet.reportResults(sample);
     }
+```
 
 **TRAINED** mode is when we have already trained a net;
 the input samples are NOT labelled
@@ -59,6 +64,7 @@ inputData.txt config file: if it contains target output values, they
 will be used to report the net's accuracy; if the target values are not
 in the inputData.txt file, only the net's outputs will be reported.
 
+```C++
     // Here is an example of TRAINED mode -------------:
 
     myNet.reportEveryNth = 1;
@@ -71,3 +77,4 @@ in the inputData.txt file, only the net's outputs will be reported.
         myNet.feedForward(sample);
         myNet.reportResults(sample);
     }
+```
