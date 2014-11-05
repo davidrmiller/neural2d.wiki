@@ -43,12 +43,34 @@ Net::colorChannel member to NNet::R, NNet::G, NNet::B, or NNet::BW. For example:
 The results are undefined if the channel parameter is programatically changed after
 the first call to Net::feedForward().
 
+Convolution matrix (TRAINING, VALIDATE, TRAINED modes)
+-------------
+
+**Topology config file --** Any layer can be configured as a convolution filter by
+specifying the convolution matrix (kernel) with the "convolve" parameter.
+
+For example, to apply a convolution matrix of
+
+>      1  0 -1  
+>      0  0  0  
+>     -1  0  1
+
+specify:
+
+     layer2 size 32x32 from input convolve {{1,0,-1},{0,0,0},{-1,0,1}}
+
+The convolve parameter cannot be combined with a radius or tf parameter.
+
+Internally, connections are made from source neurons in a pattern defined by the
+convolution matrix dimensions. Connections are made only for nonzero kernel
+elements. The weights of the connections are initialized to the kernel element
+values, and remain constant throughout the life of the net.
 
 Dynamic eta (TRAINING mode)
 -----------
 
 If enabled, the neural net program will attempt to modify eta automatically
-during training to acheive the best possible learning rate. The default is disabled.
+during training to achieve the best possible learning rate. The default is disabled.
 
 **Programmatically --** You can enable or disable this option at any time by
 setting the Net::dynamicEtaAdjust parameter, e.g.:
@@ -110,7 +132,7 @@ See the README file for illustrations of various elliptical projection patterns.
 
 **Programmatically --** Currently this is a compile-time setting in
 Net::Net() and cannot be changed at runtime. A future enhancement may
-allow this parameter to be specifed in the topology config file.
+allow this parameter to be specified in the topology config file.
 
 
 Recent average error smoothing factor (TRAINING, VALIDATE modes)
@@ -119,7 +141,7 @@ Recent average error smoothing factor (TRAINING, VALIDATE modes)
 For some calculations, we use a running average of net error, averaged over
 N input samples, where N defaults to 125. This is called the smoothing factor
 and helps us humans see how the net training is progressing.
-However, for VALIDATE mode of operation, you'll typicaly want to set
+However, for VALIDATE mode of operation, you'll typical want to set
 this value to 1 so you can see the exact output error for every input sample.
 This parameter has no effect when in TRAINED mode as the target output values
 are unknown and the output errors cannot be reported.
@@ -172,7 +194,7 @@ Reporting interval (TRAINING, VALIDATE, TRAINED modes)
 
 This parameter specifies if the network outputs should be reported for every
 sample, or just for every Nth input sample. This reduces screen clutter during
-TRAINING mode. During VALLIDATE and TRAINED modes of operation, you'll usually
+TRAINING mode. During VALIDATE and TRAINED modes of operation, you'll usually
 want to set this parameter to 1.0 so you can see the results of every
 input sample.
 
@@ -217,4 +239,5 @@ with the tf parameter, e.g.:
      output size 10 from layer6 tf linear
 
 All the neurons in the layer will use the same transfer function.
-The tf parameter has no effect on the input layer.
+The tf parameter has no effect on the input layer. The tf parameter cannot be
+combined with a convolve parameter.
