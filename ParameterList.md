@@ -219,7 +219,7 @@ see the Repeat parameter.
 setting the Net::shuffleInputSamples member at any time before the set of
 input samples is exhausted, e.g.:
 
-     myNet.shuffleInputSamples = 1;
+     myNet.shuffleInputSamples = true;
 
 **GUI --** You can change this field at any time.
 
