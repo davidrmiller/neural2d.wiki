@@ -16,23 +16,23 @@ to update the weights:
 
     double doneErrorThreshold = 0.005;
 
-    while (myNet.repeatInputSamples) {
+    do {
         if (myNet.shuffleInputSamples) {
-            mySamples.shuffle();
+            myNet.sampleSet.shuffle();
         }
-        for (uint32_t sampleIdx = 0; sampleIdx < mySamples.samples.size(); ++sampleIdx) {
-            NNet::Sample &sample = mySamples.samples[sampleIdx];
+        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
+            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
             myNet.feedForward(sample);
             myNet.backProp(sample);
             myNet.reportResults(sample);
-            if (myNet.recentAverageError < doneErrorThreshold) {
+            if (myNet.recentAverageError < myNet.doneErrorThreshold) {
                 cout << "Solved!   -- Saving weights..." << endl;
                 myNet.saveWeights(weightsFilename);
-                sleep(5); // Do whatever else needs to be done here
+                sleep(2); // Do whatever else needs to be done here
                 exit(0);
             }
         }
-    }
+    } while (myNet.repeatInputSamples);
 ```
 
 **VALIDATE** mode is when we have already trained a net;
@@ -48,11 +48,13 @@ outputs; we don't use backprop to update the weights.
     
     myNet.loadWeights(weightsFilename); // Use weights from a trained net
 
-    for (uint32_t sampleIdx = 0; sampleIdx < mySamples.samples.size(); ++sampleIdx) {
-        NNet::Sample &sample = mySamples.samples[sampleIdx];
-        myNet.feedForward(sample);
-        myNet.reportResults(sample);
-    }
+    do {
+        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
+            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
+            myNet.feedForward(sample);
+            myNet.reportResults(sample);
+        }
+    } while (myNet.repeatInputSamples);
 ```
 
 **TRAINED** mode is when we have already trained a net;
@@ -72,9 +74,11 @@ in the inputData.txt file, only the net's outputs will be reported.
     
     myNet.loadWeights(weightsFilename); // Use weights from a trained net
 
-    for (uint32_t sampleIdx = 0; sampleIdx < mySamples.samples.size(); ++sampleIdx) {
-        NNet::Sample &sample = mySamples.samples[sampleIdx];
-        myNet.feedForward(sample);
-        myNet.reportResults(sample);
-    }
+    do {
+        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
+            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
+            myNet.feedForward(sample);
+            myNet.reportResults(sample);
+        }
+    } while (myNet.repeatInputSamples);
 ```
