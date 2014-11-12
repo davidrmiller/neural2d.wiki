@@ -2,6 +2,5 @@ The neural2d standalone console program should compile and run anywhere there is
 
 * Fedora 20 using g++ 4.8  
 * Ubuntu 14.04 using g++ 4.8  
-* Cygwin on Windows (but see [issue #4](https://github.com/davidrmiller/neural2d/issues/4))
+* Cygwin on Windows
 
-Want to get involved? You can help with the Windows port!
