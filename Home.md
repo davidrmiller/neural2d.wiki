@@ -7,7 +7,7 @@ Topics:
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
 [[Parameters|ParameterList]]  
 [[Philosophy|Philosophy]]  
-[[TransferFunctions]]  
+[[Transfer functions|TransferFunctions]]  
 [[Web server|WebServer]]  
 [[Windows port|WindowsPort]]  
 
