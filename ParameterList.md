@@ -43,6 +43,10 @@ Net::colorChannel member to NNet::R, NNet::G, NNet::B, or NNet::BW. For example:
 The results are undefined if the channel parameter is programatically changed after
 the first call to Net::feedForward().
 
+**GUI --** You can select the input color channel. If the color channel is changed
+from the GUI, the neural2d program will flush any cached pixel data so all the
+images will be re-evaluated as needed.
+
 Convolution matrix (TRAINING, VALIDATE, TRAINED modes)
 -------------
 
@@ -156,20 +160,6 @@ setting the Net::recentAverageSmoothingFactor member, e.g.:
 Changes to the smoothing factor parameter will take effect at the next input sample.
 
 
-Remote interface (TRAINING, VALIDATE, TRAINED modes)
-----------------
-
-"Remote" in this case means another executable that is able to send commands
-to neural2d while it is running, through a named pipe (Linux) or regular
-file (Windows). If not specified, the default is to enable the feature.
-
-**Programmatically --** This flag can be specified by modifying the
-Net::enableRemoteInterface
-member prior to calling Net::feedForward() for the first time. E.g.:
-
-     myNet.enableRemoteInterface = false;
-
-
 Repeat input samples (TRAINING, VALIDATE, TRAINED modes)
 ---------------------
 
@@ -186,7 +176,7 @@ input samples, e.g.:
 
      myNet.repeatInputSamples = false;
 
-**GUI --** You can change this field at any time.
+**GUI --** You can change this setting at any time by selecting the appropriate run mode.
 
 
 Reporting interval (TRAINING, VALIDATE, TRAINED modes)
@@ -221,7 +211,7 @@ input samples is exhausted, e.g.:
 
      myNet.shuffleInputSamples = true;
 
-**GUI --** You can change this field at any time.
+**GUI --** You can change this setting at any time by selecting the option "Run inputs; shuffle; repeat."
 
 Changes to this parameter will take effect at the next input sample.
 
