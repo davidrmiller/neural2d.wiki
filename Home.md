@@ -10,4 +10,5 @@ Topics:
 [[Transfer functions|TransferFunctions]]  
 [[Web server|WebServer]]  
 [[Windows port|WindowsPort]]  
+[[XOR training example|XOR_Example]]
 
