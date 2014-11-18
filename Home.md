@@ -5,6 +5,7 @@ Topics:
 [[Bias inputs|BiasInputs]]  
 [[Demo images of digits|DemoDigits]]  
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
+[[MNIST handwritten digits data set|MNIST_Handwritten_dataset]]  
 [[Parameters|ParameterList]]  
 [[Philosophy|Philosophy]]  
 [[Transfer functions|TransferFunctions]]  
