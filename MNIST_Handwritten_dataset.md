@@ -33,19 +33,20 @@ Place the four files in the images/mnist/ subdirectory. You should have:
      images/mnist/t10k-labels.idx1-ubyte    (10008 bytes)
 
 1. There is a Python script that you can run to extract the 60,000 .bmp files
-from the MNIST database files. Navigate to the top level directory where the
-Makefile lives, and run the Python script images/mnist/makeTrainDataForNeural2d.py.
+from the MNIST database files. Navigate to the images/mnist subdirectory, and 
+run the Python script ./makeTrainDataForNeural2d.py.
 This requires Python 3.x. Depending on how your Python interpreter is installed,
 you may have to use one of the following lines to invoke it:
 
-     images/mnist/makeTrainDataForNeural2d.py  
+     ./makeTrainDataForNeural2d.py  
      or  
-     python images/mnist/makeTrainDataForNeural2d.py  
+     python ./makeTrainDataForNeural2d.py  
      or  
-     python3 images/mnist/makeTrainDataForNeural2d.py
+     python3 ./makeTrainDataForNeural2d.py
 
-If the script succeeds, you will have 60,000 .bmp files in the images/mnist/train-data
-subdirectory, and an input config file in images/mnist. You should have:
+If the script succeeds, you will have 60,000 .bmp files in the images/mnist/train-data/
+subdirectory, and an input config file named "inputData-mnist.txt" in images/mnist/. 
+You should have:
 
      images/mnist/train-data/0.bmp      # from 0.bmp through 59999.bmp  
      images/mnist/inputData-mnist.txt  
@@ -61,7 +62,7 @@ The first few lines of inputData-mnist.txt look like:
      . . .
 
 Now all the files are in their right places, and you should be able to
-train on the data set by using the Makefile:
+train on the data set by using the Makefile in the top level directory:
 
      make test-mnist
 
