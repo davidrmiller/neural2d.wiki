@@ -7,6 +7,10 @@ The embedded web server uses only C++-11 and standard POSIX sockets provided by 
 
 The integrated web server has been tested on Linux systems and on Windows using Cygwin.
 
+By default, the web server is compiled into neural2d. To prevent the web server from being compiled, add the following to the g++ command line in the Makefile:
+
+     -DDISABLE_WEBSERVER
+
 Theory of operation
 -------------------
 
