@@ -7,6 +7,7 @@ Topics:
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
 [[MNIST handwritten digits data set|MNIST_Handwritten_dataset]]  
 [[Parameters|ParameterList]]  
+[[Performance, multithreading, OpenMP|Performance]]  
 [[Philosophy|Philosophy]]  
 [[Transfer functions|TransferFunctions]]  
 [[Web server|WebServer]]  
