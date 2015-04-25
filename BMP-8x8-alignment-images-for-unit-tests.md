@@ -4,6 +4,8 @@ These are specially prepared images for use with unit-testing.
 
 #### images/8x8-test.bmp
 
+The following diagram is not the test image itself, but shows the pixel values in the 8x8 test image:
+
 ![](https://raw.github.com/davidrmiller/neural2d/master/images/8x8-test-bmp-layout.png)
 
 #### images/8x8-test11.bmp
