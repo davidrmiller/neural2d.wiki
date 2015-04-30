@@ -3,6 +3,7 @@ Welcome to the neural2d wiki!
 Topics:
 
 [[Bias inputs|BiasInputs]]  
+[[BMP 8x8 alignment images for unit tests|BMP-8x8-alignment-images-for-unit-tests]]  
 [[Demo images of digits|DemoDigits]]  
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
 [[MNIST handwritten digits data set|MNIST_Handwritten_dataset]]  
