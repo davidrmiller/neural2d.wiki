@@ -1,7 +1,7 @@
 Here are examples of code that can be put into neural2d.cpp in main() to drive
 the neural net operation.
 
-The three "modes" should really be called "use cases," as noted below.
+The three conceptual "modes" should really be called "use cases," as noted below.
 
 **TRAINING** mode is when the input samples are labelled
 with target output values, and we run the backprop algorithm after each sample
@@ -13,22 +13,20 @@ to update the weights:
     myNet.eta = 0.1;
     myNet.reportEveryNth = 25;
     myNet.repeatInputSamples = true;
-
-    double doneErrorThreshold = 0.005;
+    myNet.doneErrorThreshold = 0.005;
 
     do {
         if (myNet.shuffleInputSamples) {
             myNet.sampleSet.shuffle();
         }
-        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
-            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
+        for (auto &sample : myNet.sampleSet.samples) {
             myNet.feedForward(sample);
             myNet.backProp(sample);
             myNet.reportResults(sample);
             if (myNet.recentAverageError < myNet.doneErrorThreshold) {
                 cout << "Solved!   -- Saving weights..." << endl;
                 myNet.saveWeights(weightsFilename);
-                sleep(2); // Do whatever else needs to be done here
+                // Do whatever else needs to be done here
                 exit(0);
             }
         }
@@ -49,8 +47,7 @@ outputs; we don't use backprop to update the weights.
     myNet.loadWeights(weightsFilename); // Use weights from a trained net
 
     do {
-        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
-            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
+        for (auto &sample : myNet.sampleSet.samples) {
             myNet.feedForward(sample);
             myNet.reportResults(sample);
         }
@@ -75,8 +72,7 @@ in the inputData.txt file, only the net's outputs will be reported.
     myNet.loadWeights(weightsFilename); // Use weights from a trained net
 
     do {
-        for (uint32_t sampleIdx = 0; sampleIdx < myNet.sampleSet.samples.size(); ++sampleIdx) {
-            NNet::Sample &sample = myNet.sampleSet.samples[sampleIdx];
+        for (auto &sample : myNet.sampleSet.samples) {
             myNet.feedForward(sample);
             myNet.reportResults(sample);
         }
