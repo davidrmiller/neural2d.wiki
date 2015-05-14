@@ -47,7 +47,7 @@ the first call to Net::feedForward().
 from the GUI, the neural2d program will flush any cached pixel data so all the
 images will be re-evaluated as needed.
 
-Convolution matrix (TRAINING, VALIDATE, TRAINED modes)
+Convolution filter matrix (TRAINING, VALIDATE, TRAINED modes)
 -------------
 
 **Topology config file --** Any layer can be configured as a convolution filter by
@@ -55,11 +55,11 @@ specifying the convolution matrix (kernel) with the "convolve" parameter.
 
 For example, to apply a convolution matrix of
 
->      1  0 -1  
->      0  0  0  
->     -1  0  1
+      1  0 -1  
+      0  0  0  
+     -1  0  1
 
-specify:
+specify the convolve parameter like this:
 
      layer2 size 32x32 from input convolve {{1,0,-1},{0,0,0},{-1,0,1}}
 
@@ -69,6 +69,17 @@ Internally, connections are made from source neurons in a pattern defined by the
 convolution matrix dimensions. Connections are made only for nonzero kernel
 elements. The weights of the connections are initialized to the kernel element
 values, and remain constant throughout the life of the net.
+
+Convolution networking kernel size and depth (TRAINING, VALIDATE, TRAINED modes)
+-------------
+
+**Topology config file --** The convolution layer depth is specified by an integer
+and asterisk in front of the size parameter. The kernel size is specified by width
+and height after a convolve parameter. For example, to train 20 kernels of size 5x5:
+
+     input size 64x64
+     layer2 size 20*64x64 from input convolve 5x5
+     . . .
 
 Dynamic eta (TRAINING mode)
 -----------
@@ -118,6 +129,17 @@ setting the Net::lambda member, e.g.:
 **GUI --** You can change this field at any time.
 
 Changes to the lambda parameter will take effect at the next input sample.
+
+
+Pooling operator and size (TRAINING, VALIDATE, TRAINED modes)
+----------------
+
+**Topology config file --** Specify the "pool" parameter, followed by "avg" or "max" and
+the XxY size of the pooling window. For example,
+
+      layerPool size 20*16x16 from layerConv pool max 4x4
+
+A pooling layer can take its input from any layer of any XxY size of equal depth. A pooling layer may feed a pooling or convolution network layer of any XxY size with the same depth, or can fully forward-connect to a regular layer of any size of depth 1.
 
 
 Projection shape (TRAINING, VALIDATE, TRAINED modes)
