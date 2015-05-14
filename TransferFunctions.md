@@ -35,3 +35,9 @@ gaussian
 ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian.png)  
 ![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-gaussian-derivative.png)
 
+ReLU
+--------
+
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ReLU.png)  
+![](https://raw.github.com/davidrmiller/neural2d/master/images/tf-ReLU-derivative.png)
+
