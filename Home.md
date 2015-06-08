@@ -4,6 +4,7 @@ Topics:
 
 [[Bias inputs|BiasInputs]]  
 [[BMP 8x8 alignment images for unit tests|BMP-8x8-alignment-images-for-unit-tests]]  
+[[.dat input file format|.dat input file format]]  
 [[Demo images of digits|DemoDigits]]  
 [[Example code for TRAINING, VALIDATE, and TRAINED modes of operation|ExampleMains]]  
 [[MNIST handwritten digits data set|MNIST_Handwritten_dataset]]  
