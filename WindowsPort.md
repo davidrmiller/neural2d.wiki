@@ -3,4 +3,5 @@ The neural2d standalone console program should compile and run anywhere there is
 * Fedora 20 using g++ 4.8  
 * Ubuntu 14.04 using g++ 4.8  
 * Cygwin on Windows using g++ 4.8 and 4.9
+* Microsoft Visual Studio 2013 on Windows
 
